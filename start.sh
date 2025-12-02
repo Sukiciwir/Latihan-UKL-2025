@@ -4,26 +4,67 @@ echo "=================================================="
 echo "Menyalakan semua challenge UKL 2025 TKJ..."
 echo "=================================================="
 
-# Fungsi untuk mengecek apakah docker compose berjalan
-check_docker() {
+# Function to check if docker and required tools are available
+check_prerequisites() {
+    echo "🔍 Memeriksa prasyarat sistem..."
+
+    # Check Docker
     if ! command -v docker &> /dev/null; then
-        echo "❌ Docker tidak ditemukan. Mohon instal Docker dan Docker Compose terlebih dahulu."
+        echo "❌ Docker tidak ditemukan. Mohon instal Docker terlebih dahulu."
+        echo "💡 Panduan instalasi Docker: https://docs.docker.com/engine/install/"
         exit 1
     fi
 
+    # Check Docker daemon status
     if ! docker info &> /dev/null; then
         echo "❌ Docker daemon tidak berjalan. Mohon jalankan Docker terlebih dahulu."
+        echo "💡 Jalankan aplikasi Docker di sistem Anda atau gunakan perintah: sudo systemctl start docker"
         exit 1
     fi
+
+    # Check Docker Compose
+    if ! command -v docker compose &> /dev/null; then
+        echo "❌ Docker Compose tidak ditemukan. Mohon instal Docker Compose terlebih dahulu."
+        echo "💡 Docker Compose biasanya sudah termasuk dalam instalasi Docker Desktop."
+        exit 1
+    fi
+
+    # Check system resources
+    echo "📊 Memeriksa sumber daya sistem..."
+    available_memory=$(free -m | awk 'NR==2{printf "%.2f", $7/1024}')
+    total_memory=$(free -m | awk 'NR==2{printf "%.2f", $2/1024}')
+
+    echo "   Memori tersedia: ${available_memory}GB / ${total_memory}GB"
+
+    if (( $(echo "$available_memory < 2" | bc -l) )); then
+        echo "⚠️  Peringatan: Memori tersedia kurang dari 2GB. Ini mungkin menyebabkan masalah saat menjalankan semua challenge."
+        read -p "Lanjutkan anyway? (y/N): " -n 1 -r
+        echo
+        if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+            echo "Operasi dibatalkan."
+            exit 0
+        fi
+    fi
+
+    # Check disk space
+    available_disk=$(df . | awk 'NR==2{printf "%.2f", $4/1024/1024}')
+    echo "   Ruang disk tersedia: ${available_disk}GB"
+
+    if (( $(echo "$available_disk < 2" | bc -l) )); then
+        echo "⚠️  Peringatan: Ruang disk tersedia kurang dari 2GB. Ini mungkin menyebabkan masalah saat membuild images Docker."
+    fi
+
+    echo "✅ Prasyarat sistem terpenuhi!"
 }
 
 # Panggil fungsi pengecekan
-check_docker
+check_prerequisites
 
-# Array untuk daftar challenge
+# Array untuk daftar challenge - termasuk admin bot untuk stored XSS
 challenges=(
     "xss/reflected-xss/docker-compose.yml"
     "xss/stored-xss/docker-compose.yml"
+    "admin-bot/docker-compose.yml"  # Menambahkan admin bot untuk stored XSS
     "xss/dom-based-xss/docker-compose.yml"
     "xss/xss-filtered/docker-compose.yml"
     "sql/login-bypass/docker-compose.yml"
