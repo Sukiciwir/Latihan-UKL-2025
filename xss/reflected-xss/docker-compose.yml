@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  reflected-xss:
+    build: .
+    container_name: ukl2025-reflected-xss
+    ports:
+      - "8001:80"
+    restart: unless-stopped

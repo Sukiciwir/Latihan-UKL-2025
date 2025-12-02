@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  ssti:
+    build: .
+    container_name: ukl2025-ssti
+    ports:
+      - "8011:80"
+    restart: unless-stopped

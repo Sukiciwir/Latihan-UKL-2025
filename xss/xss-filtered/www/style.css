@@ -1,0 +1,46 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0; padding: 20px; min-height: 100vh;
+}
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    text-align: center;
+}
+h1 { color: #333; margin-bottom: 10px; }
+code {
+    background: #f1f3f5;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-family: Consolas, monospace;
+}
+#chat-box {
+    margin-top: 30px;
+    text-align: left;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 6px solid #007bff;
+}
+.flag {
+    margin: 40px auto;
+    padding: 25px;
+    background: #d4edda;
+    border: 2px solid #c3e6cb;
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #155724;
+    max-width: 600px;
+}
+.blocked { background:#ffebee; color:#c62828; padding:15px; border-radius:8px; }
+.flag { 
+    margin:40px auto; padding:30px; background:#d4edda; 
+    border:3px solid #c3e6cb; border-radius:15px; font-size:24px; 
+    font-weight:bold; text-align:center; color:#155724; 
+}

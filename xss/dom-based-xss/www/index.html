@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Mini Sekolah - UKL 2025</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>💬 Chat Mini Sekolah</h1>
+        <p>Ketik nama kamu di URL seperti ini:</p>
+        <code>http://localhost:8003/#Budi</code>
+
+        <div id="welcome"></div>
+        <div id="chat-box">
+            <p><strong>Admin:</strong> Halo <span id="name">teman</span>! Selamat datang di chat mini.</p>
+            <p><em>Silakan ketik pesan di URL pake parameter <code>#pesan</code></em></p>
+        </div>
+
+        <!-- Flag hanya muncul kalau ada cookie admin (untuk bot) -->
+        <div id="admin-flag" style="display:none">
+            <div class="flag">Flag: UKL2025TKJ{d0m_x55_1s_cl13nt_s1d3}</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Cek apakah admin yang buka (bot akan set cookie ini)
+        if (document.cookie.includes('role=admin')) {
+            document.getElementById('admin-flag').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

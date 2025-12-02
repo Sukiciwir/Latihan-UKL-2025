@@ -1,0 +1,21 @@
+version: '3.8'
+services:
+  db:
+    image: mariadb:10.11
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: perpus
+      MYSQL_USER: webapp
+      MYSQL_PASSWORD: webapp123
+    volumes:
+      - dbdata:/var/lib/mysql
+
+  union-sqli:
+    build: .
+    ports:
+      - "8008:80"
+    depends_on:
+      - db
+
+volumes:
+  dbdata:

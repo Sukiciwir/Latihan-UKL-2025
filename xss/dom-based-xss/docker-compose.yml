@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  dombased-xss:
+    build: .
+    container_name: ukl2025-dombased-xss
+    ports:
+      - "8003:80"
+    restart: unless-stopped

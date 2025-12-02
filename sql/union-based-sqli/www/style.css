@@ -1,0 +1,7 @@
+body{font-family:Arial;background:#f8f9fa;margin:0;padding:30px;}
+.container{max-width:900px;margin:auto;background:white;padding:40px;border-radius:15px;box-shadow:0 10px 30px rgba(0,0,0,0.1);}
+table{width:100%;border-collapse:collapse;margin:20px 0;}
+th,td{border:1px solid #ddd;padding:12px;text-align:left;}
+th{background:#007bff;color:white;}
+.book{background:#e3f2fd;padding:25px;border-radius:12px;margin:20px 0;}
+.error{color:#d63384;}

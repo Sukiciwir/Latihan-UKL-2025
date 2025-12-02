@@ -1,0 +1,25 @@
+version: '3.8'
+services:
+  db:
+    image: mariadb:10.11
+    container_name: ukl2025-mariadb
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: ukl2025
+      MYSQL_USER: webuser
+      MYSQL_PASSWORD: webpass123
+    volumes:
+      - dbdata:/var/lib/mysql
+    restart: unless-stopped
+
+  login-bypass:
+    build: .
+    container_name: ukl2025-login-bypass
+    ports:
+      - "8005:80"
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  dbdata:

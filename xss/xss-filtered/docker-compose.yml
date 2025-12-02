@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  xss-bypass:
+    build: .
+    container_name: ukl2025-xss-bypass
+    ports:
+      - "8004:80"
+    restart: unless-stopped

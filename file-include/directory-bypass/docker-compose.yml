@@ -1,0 +1,8 @@
+version: '3.8'
+services:
+  dirtrav-bypass:
+    build: .
+    container_name: ukl2025-dirtrav-bypass
+    ports:
+      - "8012:80"
+    restart: unless-stopped
