@@ -3,19 +3,29 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buku Tamu Sekolah - UKL 2025</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <h1>✍️ Buku Tamu Sekolah</h1>
-        <p>Tinggalkan pesan untuk teman-temanmu!</p>
+        <header>
+            <h1>✍️ Buku Tamu Sekolah</h1>
+            <p>Tinggalkan pesan untuk teman-temanmu!</p>
+        </header>
 
-        <form action="post.php" method="POST">
-            <input type="text" name="name" placeholder="Nama kamu" required maxlength="50">
-            <textarea name="message" placeholder="Pesan kamu..." required maxlength="500"></textarea>
-            <button type="submit">Kirim Pesan</button>
-        </form>
+        <div class="form-container">
+            <form action="post.php" method="POST">
+                <input type="text" name="name" placeholder="Nama kamu" required maxlength="50">
+                <textarea name="message" placeholder="Pesan kamu..." required maxlength="500"></textarea>
+                <button type="submit">Kirim Pesan</button>
+            </form>
+        </div>
+
+        <div class="info-box">
+            <h3>Info Penting:</h3>
+            <p>Challenge ini memiliki kerentanan XSS Stored. Pesan yang dikirim akan disimpan dan ditampilkan kembali ke pengguna lain. Coba masukkan input seperti <code>&lt;script&gt;alert('XSS')&lt;/script&gt;</code></p>
+        </div>
 
         <h2>Pesan Terbaru</h2>
         <div class="comments">
@@ -24,17 +34,16 @@
             while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
                 // STORED XSS VULN: TIDAK ADA HTML ESCAPING SAMA SEKALI
                 echo "<div class='comment'>";
-                echo "<strong>" . $row['name'] . "</strong> <small>" . $row['created_at'] . "</small>";
-                echo "<p>" . $row['message'] . "</p>";   // ← KERENTANAN DI SINI
+                echo "<strong>" . htmlspecialchars($row['name']) . "</strong> <small>" . htmlspecialchars($row['created_at']) . "</small>";
+                echo "<p>" . $row['message'] . "</p>";   // ← KERENTANAN DI SINI (intentional for challenge)
                 echo "</div>";
             }
 
-            // Flag hanya muncul kalau ada cookie admin (untuk admin bot)
-            if (isset($_COOKIE['role']) && $_COOKIE['role'] === 'admin') {
-                echo "<div class='flag'>Flag: UKL2025TKJ{st0r3d_xss_1s_d4ng3r0us}</div>";
-            }
             ?>
         </div>
+
+        <!-- Hidden flag that can be accessed by admin bot scripts -->
+        <div id="admin-flag" style="display:none;">UKL2025TKJ{st0r3d_xss_1s_d4ng3r0us}</div>
     </div>
 </body>
 </html>

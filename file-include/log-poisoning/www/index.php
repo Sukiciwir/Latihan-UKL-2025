@@ -10,9 +10,19 @@
 <?php
 // Halaman biasa biar User-Agent tercatat di access.log
 echo "<div class='container'>";
-echo "<h1>Selamat datang di website sekolah!</h1>";
-echo "<p>User-Agent kamu: <code>" . htmlspecialchars($_SERVER['HTTP_USER_AGENT']) . "</code></p>";
-echo "<a href='admin/'>Admin Panel</a>";
+echo "<header class='page-header'>";
+echo "<h1>🏫 Selamat datang di website sekolah!</h1>";
+echo "<p>Halaman ini mencatat User-Agent kamu ke log server</p>";
+echo "</header>";
+
+echo "<div class='content-box'>";
+echo "<h2>Informasi Browser</h2>";
+echo "<p><strong>User-Agent kamu:</strong> <code>" . htmlspecialchars($_SERVER['HTTP_USER_AGENT']) . "</code></p>";
+echo "</div>";
+
+echo "<div class='admin-link'>";
+echo "<a href='admin/'>🔐 Admin Panel</a>";
+echo "</div>";
 echo "</div>";
 ?>
 </body>

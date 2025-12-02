@@ -9,6 +9,7 @@ services:
       MYSQL_PASSWORD: webpass
     volumes:
       - dbdata:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
   error-sqli:
     build: .

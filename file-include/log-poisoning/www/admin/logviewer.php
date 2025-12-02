@@ -16,9 +16,14 @@ if (strpos($file, '..') !== false || !file_exists($path)) {
 </head>
 <body>
 <div class="container">
-    <h2>Log Viewer</h2>
-    <p style="color: #d63384;">File tidak ada!</p>
-    <a href="?file=access.log">Kembali ke access.log</a>
+    <header class="page-header">
+        <h1>📋 Log Viewer</h1>
+        <p>Alat untuk melihat log server</p>
+    </header>
+    <div class="error-box">
+        <p style="color: #d63384;">❌ File tidak ada!</p>
+        <a href="?file=access.log">🔄 Kembali ke access.log</a>
+    </div>
 </div>
 </body>
 </html>');
@@ -36,10 +41,20 @@ if (strpos($file, '..') !== false || !file_exists($path)) {
 </head>
 <body>
 <div class="container">
-    <h2>Log Viewer</h2>
-    <pre><?php include($path); ?></pre>
+    <header class="page-header">
+        <h1>📋 Log Viewer</h1>
+        <p>Alat untuk melihat log server</p>
+    </header>
+
+    <div class="log-info">
+        <p><strong>File saat ini:</strong> <code>' . htmlspecialchars($file) . '</code></p>
+        <a href="?file=access.log">🔄 Lihat access.log</a>
+    </div>
+
+    <div class="log-content">
+        <pre>' . htmlspecialchars(file_get_contents($path)) . '</pre>
+    </div>
     <!-- ← DI SINI PHP DI EKSEKUSI KALAU ADA DI LOG! -->
-    <br><a href="?file=access.log">Lihat access.log</a>
 </div>
 </body>
 </html>

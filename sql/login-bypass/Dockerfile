@@ -5,13 +5,10 @@ RUN docker-php-ext-install mysqli && \
 
 COPY www/ /var/www/html/
 
-# Setup database
-RUN apt-get update && apt-get install -y mariadb-client && \
-    echo "CREATE DATABASE IF NOT EXISTS ukl2025;" > /init.sql && \
-    echo "USE ukl2025;" >> /init.sql && \
-    cat /var/www/html/init.sql >> /init.sql
+# Install MariaDB client and setup initialization
+RUN apt-get update && apt-get install -y mariadb-client
 
-# Flag di root container
+# Create flag
 RUN echo "UKL2025TKJ{sql1_inj3cti0n_cl4ss1c}" > /flag.txt && chmod 600 /flag.txt
 
 EXPOSE 80

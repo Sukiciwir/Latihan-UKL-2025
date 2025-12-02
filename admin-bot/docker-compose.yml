@@ -1,0 +1,22 @@
+version: '3.8'
+services:
+  stored-xss:
+    build: ../xss/stored-xss/.
+    container_name: ukl2025-stored-xss
+    ports:
+      - "8002:80"
+    restart: unless-stopped
+    depends_on:
+      - admin-bot
+
+  admin-bot:
+    build: .
+    container_name: ukl2025-admin-bot
+    restart: unless-stopped
+    # No port exposed since it runs in background
+    networks:
+      - ukl2025-network
+
+networks:
+  ukl2025-network:
+    driver: bridge

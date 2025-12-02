@@ -13,5 +13,13 @@ INSERT IGNORE INTO users (username, password, role) VALUES
 ('siti', 'passwordku', 'user');
 
 -- Admin (password: admin2025)
-INSERT IGNORE INTO users (username, password, role) VALUES 
+INSERT IGNORE INTO users (username, password, role) VALUES
 ('admin', '$2y$10$z8Yk9j3k5l6m7n8o9p0q1r2s3t4u5v6w7x8y9z0', 'admin');
+
+-- Flag table for the challenge
+CREATE TABLE IF NOT EXISTS flag (
+    id INT,
+    secret VARCHAR(100)
+);
+
+INSERT INTO flag VALUES (1, 'UKL2025TKJ{sql1_inj3cti0n_cl4ss1c}');

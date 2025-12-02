@@ -13,6 +13,16 @@ body {
     box-shadow: 0 0 20px rgba(0,0,0,0.1);
     text-align: center;
 }
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+.page-header h1 {
+    margin: 0;
+    color: #333;
+}
 input[type="text"] {
     width: 70%;
     padding: 12px;
@@ -29,8 +39,15 @@ button {
     border-radius: 8px;
     cursor: pointer;
 }
+.search-form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+}
 .highlight { color: #d63384; }
-.flag { 
+.flag {
     margin-top: 30px;
     padding: 20px;
     background: #d4edda;
@@ -41,3 +58,41 @@ button {
     color: #155724;
 }
 .error { color: red; font-weight: bold; }
+.info-box {
+    margin-top: 30px;
+    padding: 20px;
+    background: #e7f3ff;
+    border: 1px solid #b8daff;
+    border-radius: 10px;
+    text-align: left;
+}
+.info-box h3 {
+    margin-top: 0;
+    color: #004085;
+}
+.info-box code {
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #d63384;
+}
+.security-note {
+    margin-top: 30px;
+    padding: 20px;
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 10px;
+    text-align: left;
+}
+.security-note h3 {
+    margin-top: 0;
+    color: #856404;
+}
+.security-note code {
+    background: #f8f9fa;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    color: #d63384;
+}

@@ -8,9 +8,11 @@
 </head>
 <body>
     <div class="container">
-        <h1>💬 Chat Mini Sekolah</h1>
-        <p>Ketik nama kamu di URL seperti ini:</p>
-        <code>http://localhost:8003/#Budi</code>
+        <header class="page-header">
+            <h1>💬 Chat Mini Sekolah</h1>
+            <p>Coba ketik nama kamu di URL seperti ini:</p>
+            <code>http://localhost:8003/#Budi</code>
+        </header>
 
         <div id="welcome"></div>
         <div id="chat-box">
@@ -21,6 +23,12 @@
         <!-- Flag hanya muncul kalau ada cookie admin (untuk bot) -->
         <div id="admin-flag" style="display:none">
             <div class="flag">Flag: UKL2025TKJ{d0m_x55_1s_cl13nt_s1d3}</div>
+        </div>
+
+        <div class="security-note">
+            <h3>🔒 Catatan Keamanan:</h3>
+            <p>Challenge ini memiliki kerentanan DOM-based XSS karena input dari URL hash langsung diinject ke DOM tanpa sanitasi.</p>
+            <p><strong>Solusi:</strong> Gunakan <code>textContent</code> alih-alih <code>innerHTML</code> atau sanitasi input sebelum dimasukkan ke DOM.</p>
         </div>
     </div>
 

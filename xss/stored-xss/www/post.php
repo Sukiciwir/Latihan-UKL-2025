@@ -6,7 +6,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $message = trim($_POST['message']);
 
     if ($name && $message) {
-        // TIDAK ADA ESCAPING / FILTERING SAMA SEKALI → STORED XSS
+        // VULNERABILITY: TIDAK ADA ESCAPING / FILTERING SAMA SEKALI → STORED XSS
+        // SECURE PRACTICE: Gunakan htmlspecialchars() atau fungsi sanitasi lainnya
         $stmt = $db->prepare("INSERT INTO comments (name, message) VALUES (?, ?)");
         $stmt->execute([$name, $message]);
     }
